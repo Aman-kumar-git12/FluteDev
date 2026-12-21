@@ -3,7 +3,11 @@
 // VITE_API_URL is only the Backend's address (e.g. https://pcd-backend.example.com).
 // Empty = same origin as the page (local dev: the Vite proxy forwards /api to the Backend).
 // The "/api" prefix is added here, so it never has to be written in the env file.
-const API_ORIGIN = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+// If someone writes it anyway (https://host/api), it is removed so URLs never become /api/api.
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
 const BASE_URL = `${API_ORIGIN}/api`;
 
 export class ApiError extends Error {

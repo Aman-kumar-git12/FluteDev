@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/endpoints';
 import { titleCase } from '../utils/format';
+import { initials } from './ui';
 
 const ALERT_POLL_MS = 30000;
 
@@ -38,7 +39,7 @@ export default function Layout() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          {org.branding?.logoUrl ? <img src={org.branding.logoUrl} alt="" className="logo" /> : <span className="logo-dot" />}
+          {org.branding?.logoUrl ? <img src={org.branding.logoUrl} alt="" className="logo" /> : <span className="logo-dot">{initials(org.name).slice(0, 1)}</span>}
           <div>
             <strong>{org.name}</strong>
             <small>Project Change Desk</small>
@@ -52,11 +53,14 @@ export default function Layout() {
             Alerts {unread > 0 && <span className="count">{unread}</span>}
           </NavLink>
           {can.manageTeam && <NavLink to="/team">Team</NavLink>}
+          {can.editSettings && <NavLink to="/settings">Settings</NavLink>}
         </nav>
         <div className="user">
-          <span>
-            {user.name} <small className="muted">· {titleCase(user.role)}</small>
+          <span className="user-meta">
+            <strong>{user.name}</strong>
+            <small>{titleCase(user.role)}</small>
           </span>
+          <span className="avatar" aria-hidden="true">{initials(user.name)}</span>
           <button type="button" className="btn btn-small btn-ghost" onClick={handleLogout}>
             Sign out
           </button>

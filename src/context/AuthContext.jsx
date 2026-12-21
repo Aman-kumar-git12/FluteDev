@@ -13,17 +13,23 @@ function applyBranding(org) {
 }
 
 export function AuthProvider({ children }) {
-  const [state, setState] = useState({ loading: true, user: null, org: null });
+  const [state, setState] = useState({ loading: true, user: null, org: null, capabilities: null });
 
-  const setSession = useCallback((user, org) => {
+  const setSession = useCallback((user, org, capabilities = null) => {
     applyBranding(org);
-    setState({ loading: false, user, org });
+    setState({ loading: false, user, org, capabilities });
   }, []);
+
+  // Re-read the session, e.g. after the owner changes company settings.
+  const refresh = useCallback(
+    () => api.me().then((d) => setSession(d.user, d.organization, d.capabilities)),
+    [setSession],
+  );
 
   useEffect(() => {
     api
       .me()
-      .then((d) => setSession(d.user, d.organization))
+      .then((d) => setSession(d.user, d.organization, d.capabilities))
       .catch(() => setSession(null, null));
     return onUnauthorized(() => setSession(null, null));
   }, [setSession]);
@@ -31,7 +37,16 @@ export function AuthProvider({ children }) {
   const login = useCallback(
     async (email, password) => {
       const d = await api.login(email, password);
-      setSession(d.user, d.organization);
+      setSession(d.user, d.organization, d.capabilities);
+    },
+    [setSession],
+  );
+
+  // Owner / Manager creating a new company: the Backend signs them in straight away.
+  const registerCompany = useCallback(
+    async (body) => {
+      const d = await api.registerCompany(body);
+      setSession(d.user, d.organization, d.capabilities);
     },
     [setSession],
   );
@@ -42,8 +57,15 @@ export function AuthProvider({ children }) {
   }, [setSession]);
 
   const value = useMemo(
-    () => ({ ...state, login, logout, can: permissionsFor(state.user, state.org) }),
-    [state, login, logout],
+    () => ({
+      ...state,
+      login,
+      logout,
+      registerCompany,
+      refresh,
+      can: permissionsFor(state.user, state.org, state.capabilities),
+    }),
+    [state, login, logout, registerCompany, refresh],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

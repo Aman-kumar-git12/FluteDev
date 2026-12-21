@@ -3,7 +3,7 @@ import { api } from '../api/endpoints';
 import { useAsync } from '../hooks/useAsync';
 import { useAuth } from '../context/AuthContext';
 import { ErrorBanner, Loading, NoAccess, Section, StatusBadge } from '../components/ui';
-import { ROLES } from '../utils/roles';
+import { ADMIN_ROLES, ROLES } from '../utils/roles';
 import { formatDate, titleCase } from '../utils/format';
 
 function JoinCode() {
@@ -27,8 +27,11 @@ function JoinCode() {
   );
 }
 
-function MemberRow({ member, isSelf, onSaved }) {
+function MemberRow({ member, isSelf, canGrantAdmin, onSaved }) {
   const [role, setRole] = useState(member.role);
+  const isAdminTarget = ADMIN_ROLES.includes(member.role);
+  const locked = isSelf || (isAdminTarget && !canGrantAdmin);
+  const roleChoices = canGrantAdmin ? ROLES : ROLES.filter((r) => !ADMIN_ROLES.includes(r));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
 
@@ -50,13 +53,17 @@ function MemberRow({ member, isSelf, onSaved }) {
       <td>{member.name}{isSelf && <small className="muted"> (you)</small>}</td>
       <td>{member.email}</td>
       <td>
-        <select value={role} disabled={isSelf || busy} onChange={(e) => setRole(e.target.value)}>
-          {ROLES.map((r) => <option key={r} value={r}>{titleCase(r)}</option>)}
-        </select>
+        {locked ? (
+          titleCase(member.role)
+        ) : (
+          <select value={role} disabled={busy} onChange={(e) => setRole(e.target.value)}>
+            {roleChoices.map((r) => <option key={r} value={r}>{titleCase(r)}</option>)}
+          </select>
+        )}
       </td>
       <td><StatusBadge status={member.status} /></td>
       <td>
-        {!isSelf && (
+        {!locked && (
           <div className="row">
             {member.status === 'PENDING' ? (
               <button type="button" className="btn btn-small btn-approve" disabled={busy} onClick={() => save({ status: 'ACTIVE', role })}>
@@ -100,7 +107,13 @@ export default function TeamPage() {
             </thead>
             <tbody>
               {users.data.users.map((m) => (
-                <MemberRow key={`${m.id}-${m.status}-${m.role}`} member={m} isSelf={m.id === user.id} onSaved={users.reload} />
+                <MemberRow
+                  key={`${m.id}-${m.status}-${m.role}`}
+                  member={m}
+                  isSelf={m.id === user.id}
+                  canGrantAdmin={can.grantAdminRoles}
+                  onSaved={users.reload}
+                />
               ))}
             </tbody>
           </table>

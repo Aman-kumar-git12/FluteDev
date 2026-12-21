@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ErrorBanner } from '../components/ui';
+import { AuthShell, ErrorBanner, SuccessBanner } from '../components/ui';
 
 export default function LoginPage() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [email, setEmail] = useState('');
+  // Coming from sign-up: show the "waiting for approval" notice and prefill the email.
+  const [notice, setNotice] = useState(location.state?.notice || null);
+  const [email, setEmail] = useState(location.state?.email || '');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -29,9 +31,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="auth-page">
+    <AuthShell>
       <form className="card auth-card" onSubmit={submit}>
-        <h1>Project Change Desk</h1>
+        <h1>Welcome back</h1>
         <p className="muted">Sign in with your company account.</p>
         <label htmlFor="email">Email</label>
         <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -44,14 +46,15 @@ export default function LoginPage() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+        <SuccessBanner text={notice} onClose={() => setNotice(null)} />
         <ErrorBanner error={error} />
         <button className="btn btn-primary" type="submit" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
         <p className="muted small">
-          New employee? <Link to="/signup">Join with a company code</Link>
+          New here? <Link to="/signup">Join your company or register a new one</Link>
         </p>
       </form>
-    </div>
+    </AuthShell>
   );
 }

@@ -69,3 +69,33 @@ export function Section({ title, actions, children }) {
 export function NoAccess() {
   return <ErrorBanner error="This page is not available for your role." />;
 }
+
+export function initials(name = '') {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] || '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() || '?';
+}
+
+// Split-screen frame for the sign-in / sign-up pages.
+export function AuthShell({ children }) {
+  return (
+    <div className="auth-page">
+      <aside className="auth-aside">
+        <div className="auth-mark">
+          <span className="logo-dot">P</span>
+          Project Change Desk
+        </div>
+        <div>
+          <h2>Every brief change, reviewed before it reaches the market.</h2>
+          <p>Upload a new version, let AI spot what changed, and ship only approved facts to Marketing and Sales.</p>
+          <ol className="auth-steps">
+            <li><span>1</span>Designers upload TXT or PDF brief versions</li>
+            <li><span>2</span>AI detects changes with evidence from both versions</li>
+            <li><span>3</span>Reviewers approve or reject — teams get alerted</li>
+          </ol>
+        </div>
+        <p className="auth-foot">Each company's data stays private to that company.</p>
+      </aside>
+      <main className="auth-main">{children}</main>
+    </div>
+  );
+}

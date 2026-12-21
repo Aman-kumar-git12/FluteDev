@@ -10,6 +10,7 @@ import ChangeDetailPage from './pages/ChangeDetailPage';
 import FeedPage from './pages/FeedPage';
 import AlertsPage from './pages/AlertsPage';
 import TeamPage from './pages/TeamPage';
+import SettingsPage from './pages/SettingsPage';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/feed" element={<FeedPage />} />
           <Route path="/alerts" element={<AlertsPage />} />
           <Route path="/team" element={<TeamPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<p className="muted">Page not found.</p>} />
         </Route>
       </Route>

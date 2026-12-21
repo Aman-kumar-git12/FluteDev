@@ -5,10 +5,12 @@ export const api = {
   // auth
   login: (email, password) => request('/auth/login', { method: 'POST', body: { email, password } }),
   signup: (body) => request('/auth/signup', { method: 'POST', body }),
+  registerCompany: (body) => request('/auth/register-company', { method: 'POST', body }),
   logout: () => request('/auth/logout', { method: 'POST' }),
   me: () => request('/auth/me'),
 
   // organisation + members
+  updateOrg: (body) => request('/org', { method: 'PATCH', body }),
   getJoinCode: () => request('/org/join-code'),
   rotateJoinCode: () => request('/org/join-code/rotate', { method: 'POST' }),
   listUsers: (status) => request('/users', { params: { status } }),
