@@ -162,7 +162,9 @@ function Comparisons({ projectId, versions, can, onChangesUpdated }) {
       })
       .catch((err) => {
         // 502 = the AI failed; the run is saved as FAILED and can be retried.
-        setError(err.data?.run ? `${err.message}. Your versions are safe. You can retry.` : err);
+        // Show the run's own reason (timeout, Agent unreachable, wrong key...) instead of "Request failed (502)".
+        const reason = err.data?.run?.error || err.message;
+        setError(err.data?.run ? `${reason}. Your versions are safe. You can retry.` : err);
       })
       .finally(() => {
         setBusy(null);

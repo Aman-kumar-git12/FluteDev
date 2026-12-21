@@ -33,13 +33,20 @@
   <img src="docs/workflow.svg" width="100%" alt="Animated workflow: Upload → AI compare → Review → Approve → Alert" />
 </p>
 
+<p align="center"><b>🔗 Project repositories</b></p>
+<p align="center">
+  <a href="https://github.com/Aman-kumar-git12/FluteDev"><img src="https://img.shields.io/badge/Frontend-FluteDev%20(you%20are%20here)-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="Frontend repo: FluteDev" /></a>
+  <a href="https://github.com/Aman-kumar-git12/FluteBackend"><img src="https://img.shields.io/badge/Backend-FluteBackend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Backend repo: FluteBackend" /></a>
+  <a href="https://github.com/Aman-kumar-git12/FluteAgent/tree/main/Agent"><img src="https://img.shields.io/badge/Agent-FluteAgent-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Agent repo: FluteAgent" /></a>
+</p>
+
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="divider" />
 
 ## 📌 Overview
 
 This is the **web app** of Project Change Desk: the screens that designers, reviewers, Marketing and Sales
-use every day. It talks only to the [Backend](../Backend/README.md). The Backend calls the
-[AI Agent](../Agent/README.md), so the browser **never** sees an AI key.
+use every day. It talks only to the [Backend](https://github.com/Aman-kumar-git12/FluteBackend). The Backend calls the
+[AI Agent](https://github.com/Aman-kumar-git12/FluteAgent/tree/main/Agent), so the browser **never** sees an AI key.
 
 ```mermaid
 flowchart LR
@@ -83,7 +90,7 @@ flowchart LR
 ## 🚀 Quick start
 
 > [!NOTE]
-> The Backend must be running on `http://localhost:4000` (see [Backend quick start](../Backend/README.md#-quick-start)).
+> The Backend must be running on `http://localhost:4000` (see [Backend quick start](https://github.com/Aman-kumar-git12/FluteBackend#-quick-start)).
 > For real AI comparisons, run the Agent too. Otherwise the Agent can use `AI_PROVIDER=rules`.
 
 ```bash
@@ -106,7 +113,7 @@ In dev, leave `VITE_API_URL` **empty**. Vite forwards every `/api` call to the B
 ### 🧪 Try it in 2 minutes
 
 1. 🔑 Sign in as `designer@beta.test` (demo password from the Backend seed).
-2. 📂 Open **Maple Court** and upload [`beta_project_b_v1.pdf`](../Backend/sample-data/beta_project_b_v1.pdf), then [`beta_project_b_v2.pdf`](../Backend/sample-data/beta_project_b_v2.pdf).
+2. 📂 Open **Maple Court** and upload [`beta_project_b_v1.pdf`](https://github.com/Aman-kumar-git12/FluteBackend/blob/main/sample-data/beta_project_b_v1.pdf), then [`beta_project_b_v2.pdf`](https://github.com/Aman-kumar-git12/FluteBackend/blob/main/sample-data/beta_project_b_v2.pdf).
 3. 🤖 Under **AI comparison**, compare the two new versions. About 8 changes appear as *Pending*.
 4. 🧑‍⚖️ Sign out, sign in as `reviewer@beta.test`, open **Pending review** and approve one with a comment.
 5. 🔔 The approved value moves into the project's **current values**, the **Approved feed** and the department **Alerts**.
